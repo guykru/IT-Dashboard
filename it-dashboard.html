@@ -262,6 +262,40 @@
     details.more>summary{display:none}
     *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
   }
+  /* ---------- Diese Woche tun ---------- */
+  ol.todo{margin:0;padding:0;list-style:none;display:grid;gap:8px;counter-reset:todo}
+  @media (min-width:900px){ol.todo{grid-template-columns:repeat(3,1fr)}}
+  ol.todo li{counter-increment:todo;border:1px solid var(--line);border-left:3px solid var(--warn);border-radius:4px;padding:12px 13px;background:var(--surface-2);display:flex;flex-direction:column;gap:4px;min-width:0}
+  ol.todo li.crit{border-left-color:var(--crit)}
+  ol.todo li .due{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3)}
+  ol.todo li .due::before{content:counter(todo) " · "}
+  ol.todo li .w{font-weight:600;font-size:14px;color:var(--ink)}
+  ol.todo li .why{font-size:12.5px;color:var(--ink-2)}
+  /* ---------- Service Health ---------- */
+  .health{display:grid;grid-template-columns:1fr;gap:8px}
+  .hl{border:1px solid var(--line);border-radius:4px;padding:11px 13px;background:var(--surface-2);display:grid;grid-template-columns:auto 1fr;gap:3px 10px;align-items:baseline}
+  .hl .dotl{width:10px;height:10px;border-radius:50%;background:var(--ink-3);grid-row:1/3;align-self:center}
+  .hl.ok .dotl{background:var(--ok)}
+  .hl.warn .dotl{background:var(--warn)}
+  .hl.crit .dotl{background:var(--crit)}
+  .hl .n{font-weight:600;font-size:14px}
+  .hl .s{font-size:12px;color:var(--ink-3);grid-column:2}
+  /* ---------- Lebenszyklus-Zeitachse ---------- */
+  .tl{display:flex;flex-direction:column;gap:2px}
+  .tl .row{display:grid;grid-template-columns:86px 1fr;gap:4px 12px;align-items:center;padding:6px 0;border-top:1px solid var(--line)}
+  .tl .row:first-child{border-top:0}
+  @media (min-width:800px){.tl .row{grid-template-columns:86px minmax(0,1.3fr) minmax(0,1fr) 70px}}
+  .tl .d{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;color:var(--ink-2)}
+  .tl .t{font-size:13px;color:var(--ink);min-width:0}
+  .tl .t .tag{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-3);margin-right:6px}
+  .tl .bar{height:6px;border-radius:3px;background:var(--line);position:relative;overflow:hidden;grid-column:1/-1}
+  @media (min-width:800px){.tl .bar{grid-column:auto}}
+  .tl .bar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:var(--ok)}
+  .tl .row.warn .bar i{background:var(--warn)}
+  .tl .row.crit .bar i{background:var(--crit)}
+  .tl .left{font-family:"IBM Plex Mono",ui-monospace,monospace;font-size:12px;text-align:right;color:var(--ink-2)}
+  .tl .row.crit .left{color:var(--crit);font-weight:600}
+  .tl .row.warn .left{color:var(--warn);font-weight:600}
   /* ---------- Lage heute ---------- */
   .lage{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
   @media (min-width:800px){.lage{grid-template-columns:repeat(5,1fr)}}
@@ -308,7 +342,7 @@
   <div class="bar">
     <h1>IT Dashboard <span>· Microsoft &amp; Citrix</span></h1>
     <div class="stamp">
-      Stand <b>So 06.12.2026, 16:30</b><br>
+      Stand <b>So 06.12.2026, 16:57</b><br>
       Nächste Aktualisierung <b id="next-run">täglich 06:00</b>
     </div>
   </div>
@@ -354,12 +388,28 @@
             <span class="s">Tage &middot; 08.12.2026 &middot; Feed frisch (06.12.) &middot; sechs Neuzug&auml;nge, einer mit Arbeit</span>
           </div>
         </div>
-        <p class="note small">Die f&uuml;nf Zahlen, die heute &uuml;ber Handeln oder Abwarten entscheiden. <strong>Der Feed ist frisch, die Soll-St&auml;nde stehen still &mdash; das Thema des Tages ist der Patchday in zwei Tagen und die f&uuml;nfstellige Build-Revision, die er mitbringt.</strong> Beim Abruf am 06.12. um 16:30 nennt der MSRC-Feed den Build-Zeitpunkt <strong>06.12.2026 08:22:46 UTC</strong>, also keine neun Stunden alt.</p>
-        <details class="more"><summary>Einordnung anzeigen</summary><p class="note small"><strong>Sechs Nicht-Chromium-Posten kommen neu dazu</strong>, alle vom <strong>06.12.</strong> &mdash; und f&uuml;nf davon sind Fremd- oder Altposten ohne Microsoft-Fixstand: der DNSSEC-Ersch&ouml;pfungsangriff <strong>CVE-2023-50387</strong> (&bdquo;KeyTrap&ldquo;, als MITRE-Eintrag &uuml;bernommen), der runc-Containerausbruch <strong>CVE-2024-21626</strong>, <strong>CVE-2024-21907</strong> in Newtonsoft.Json, die .NET-Core-Codeausf&uuml;hrung <strong>CVE-2021-24112</strong> von 2021 und eine weitere Revision des Brotli-Posten <strong>CVE-2026-111497</strong>, der schon vom 19.11. hier steht. <strong>Genau einer bedeutet Arbeit</strong>: <strong>CVE-2026-21413</strong>, Codeausf&uuml;hrung in der <strong>Raw Image Extension</strong> &mdash; ein echtes Windows-Produkt, das aber &uuml;ber den Microsoft Store aktualisiert wird und nicht &uuml;ber Windows Update; genau deshalb bleibt so etwas in verwalteten Umgebungen liegen. <strong>Die Gesamtzahl bleibt unbelegt</strong>: Die erste Lesung z&auml;hlt 189 Posten, 79 davon mit Chromium-Pr&auml;fix, die zweite kam fr&uuml;her abgeschnitten an und konnte das nicht best&auml;tigen; belastbar ist die ausgez&auml;hlte Nicht-Chromium-Liste, und beide Lesungen nennen dieselben zwanzig Eintr&auml;ge vom 06.12. <strong>Der schwerste Posten des Dashboards bleibt CVE-2026-55007</strong>, die Codeausf&uuml;hrung in Exchange Server vom 19.11. &mdash; unver&auml;ndert offen, zusammen mit dem Windows-Stapel vom 23.11. <strong>Die NVD antwortet den zw&ouml;lften Tag in Folge</strong>: Beide Abfragen kommen mit HTTP 200 durch, melden einundvierzig beziehungsweise dreiundvierzig Treffer, und lesbar sind zusammengef&uuml;hrt <strong>36 verschiedene CVE</strong> vom Fensteranfang am 18./19.08. bis zum 13.11. &mdash; genau so viele wie gestern, heute erg&auml;nzt um die Schlussposten -111333 bis -111335 mit vollst&auml;ndigen Angaben. <strong>Ein neuer Eintrag kommt nicht dazu</strong>; Z&auml;hlungen und Liste der Citrix-Kachel bleiben deshalb auf dem gepr&uuml;ften Stand vom 21.11., und der j&uuml;ngste belegte Posten ist der 13.11. und damit 23 Tage alt. <strong>Dringendster Posten des Dashboards bleibt CVE-2026-88779</strong>: aktiv ausgenutzt, im CISA-KEV, Frist seit <strong>sechzig Tagen</strong> verstrichen &mdash; vom Soll-Stand 14.1-73.57 mit abgedeckt. <strong>Die Aufgabe mit Frist bleibt die aus dem Message Center, und sie hat nur noch zwei Tage</strong>: Das <strong>Dezember-Sicherheitsupdate vom 08.12.</strong> ist das erste Sicherheitsupdate mit <strong>f&uuml;nfstelliger Build-Revision</strong> f&uuml;r Windows&nbsp;11 in den Versionen 26H2, 25H2 und 24H2. Richtlinien, Filter und Skripte, die eine vierstellige Revision voraussetzen, vergleichen danach falsch &mdash; Microsoft nennt als Beispiel eine Compliance-Regel mit der Obergrenze <strong>10.0.26200.9999</strong>, die betroffene Ger&auml;te ab dem Patchday als nicht konform meldet. <strong>An den Update-Richtlinien selbst ist nichts zu &auml;ndern</strong>; zu pr&uuml;fen sind Versionsvergleiche in Compliance-Regeln, Zuweisungsfiltern und eigenen Skripten, und zwar vor dem 08.12. <strong>Bei den Feldproblemen bewegt sich nichts</strong>: Der Startfehler durch <strong>PxHlpa64.sys</strong> bleibt best&auml;tigt und ohne Fix, obwohl Microsoft am 02.12. einen &bdquo;in den n&auml;chsten Tagen&ldquo; ank&uuml;ndigte, und das Out-of-Band-Update gegen die offenen SQL-Server-Verkn&uuml;pfungen ist den <strong>f&uuml;nfundzwanzigsten Tag</strong> nicht erschienen. <strong>Bei den Soll-St&auml;nden bewegt sich den zweiten Tag keine einzige Zeile</strong>: Windows&nbsp;11 25H2 bleibt auf KB5132061 vom 10.11., Server&nbsp;2025 auf KB5131080, Server&nbsp;2022 auf KB5131090, der Office Current Channel auf 2611 / 20625.20174 vom 01.12., Monthly Enterprise und Semi-Annual auf 2610 vom 10.11., FSLogix auf 26.08. <strong>Bei Citrix tr&auml;gt wieder nur eine von drei Quellen</strong>: &bdquo;CVAD What&rsquo;s new&ldquo; antwortet mit dem Seitenstand <strong>03.12.</strong> und best&auml;tigt 2603 als Current Release, aber ohne Release-Notes; die Produktmatrix liefert den neunten Tag <strong>kein einziges Tabellenfragment</strong>, und die Workspace-App-Seite f&auml;llt den sechsundvierzigsten Lauf aus. <strong>CVAD 2603 ist heute den siebenunddreissigsten Tag ohne Wartung.</strong> <strong>Bei Entra steht kein neuer Termin</strong>: Die SAP-SuccessFactors-Umstellung auf Workload-Identity-Authentifizierung bleibt der letzte datierte Posten, und seine Frist ist Ende November abgelaufen. <strong>Intune bleibt beim Service-Release 2611</strong>: Die Seite ist unver&auml;ndert am 01.12. nachgef&uuml;hrt, die j&uuml;ngste Woche vom 30.11. f&uuml;hrt nur einen iOS-Eintrag. Alles Weitere steht in den Kacheln darunter; lange Listen sind eingeklappt.</p></details>
+        <p class="note small">Die f&uuml;nf Zahlen, die heute &uuml;ber Handeln oder Abwarten entscheiden. <strong>Der Feed ist frisch, die Soll-St&auml;nde stehen still &mdash; das Thema des Tages ist der Patchday in zwei Tagen und die f&uuml;nfstellige Build-Revision, die er mitbringt.</strong> Beim Abruf am 06.12. um 16:57 nennt der MSRC-Feed unver&auml;ndert den Build-Zeitpunkt <strong>06.12.2026 08:22:46 UTC</strong> &mdash; denselben wie beim Lauf um 16:30, knapp acht Stunden alt.</p>
+        <details class="more"><summary>Einordnung anzeigen</summary><p class="note small"><strong>Sechs Nicht-Chromium-Posten kommen neu dazu</strong>, alle vom <strong>06.12.</strong> &mdash; und f&uuml;nf davon sind Fremd- oder Altposten ohne Microsoft-Fixstand: der DNSSEC-Ersch&ouml;pfungsangriff <strong>CVE-2023-50387</strong> (&bdquo;KeyTrap&ldquo;, als MITRE-Eintrag &uuml;bernommen), der runc-Containerausbruch <strong>CVE-2024-21626</strong>, <strong>CVE-2024-21907</strong> in Newtonsoft.Json, die .NET-Core-Codeausf&uuml;hrung <strong>CVE-2021-24112</strong> von 2021 und eine weitere Revision des Brotli-Posten <strong>CVE-2026-111497</strong>, der schon vom 19.11. hier steht. <strong>Genau einer bedeutet Arbeit</strong>: <strong>CVE-2026-21413</strong>, Codeausf&uuml;hrung in der <strong>Raw Image Extension</strong> &mdash; ein echtes Windows-Produkt, das aber &uuml;ber den Microsoft Store aktualisiert wird und nicht &uuml;ber Windows Update; genau deshalb bleibt so etwas in verwalteten Umgebungen liegen. <strong>Die Gesamtzahl bleibt vorsichtig ausgewiesen</strong>: Von drei Lesungen um 16:57 trafen zwei den frischen Build &mdash; eine z&auml;hlt 189 Posten, 79 davon mit Chromium-Pr&auml;fix und 110 ohne, dieselben Zahlen wie um 16:30, die andere best&auml;tigt Build-Zeitpunkt und die sechs Neuzug&auml;nge vom 06.12. Die dritte lieferte eine gespeicherte Kopie vom 26.10. und z&auml;hlt nicht mit; belastbar ist die ausgez&auml;hlte Nicht-Chromium-Liste. <strong>Der schwerste Posten des Dashboards bleibt CVE-2026-55007</strong>, die Codeausf&uuml;hrung in Exchange Server vom 19.11. &mdash; unver&auml;ndert offen, zusammen mit dem Windows-Stapel vom 23.11. <strong>Die NVD antwortet den zw&ouml;lften Tag in Folge</strong>: Beide Abfragen kommen mit HTTP 200 durch und melden einundvierzig beziehungsweise dreiundvierzig Treffer, doch die Antworten brachen in diesem Lauf fr&uuml;her ab als um 16:30 &mdash; lesbar sind <strong>30 der 36 gef&uuml;hrten CVE</strong> vom Fensteranfang am 18./19.08. bis zum 13.11., alle bereits hier gef&uuml;hrt. <strong>Ein neuer Eintrag kommt nicht dazu</strong>; Z&auml;hlungen und Liste der Citrix-Kachel bleiben deshalb auf dem gepr&uuml;ften Stand vom 21.11., und der j&uuml;ngste belegte Posten ist der 13.11. und damit 23 Tage alt. <strong>Dringendster Posten des Dashboards bleibt CVE-2026-88779</strong>: aktiv ausgenutzt, im CISA-KEV, Frist seit <strong>sechzig Tagen</strong> verstrichen &mdash; vom Soll-Stand 14.1-73.57 mit abgedeckt. <strong>Die Aufgabe mit Frist bleibt die aus dem Message Center, und sie hat nur noch zwei Tage</strong>: Das <strong>Dezember-Sicherheitsupdate vom 08.12.</strong> ist das erste Sicherheitsupdate mit <strong>f&uuml;nfstelliger Build-Revision</strong> f&uuml;r Windows&nbsp;11 in den Versionen 26H2, 25H2 und 24H2. Richtlinien, Filter und Skripte, die eine vierstellige Revision voraussetzen, vergleichen danach falsch &mdash; Microsoft nennt als Beispiel eine Compliance-Regel mit der Obergrenze <strong>10.0.26200.9999</strong>, die betroffene Ger&auml;te ab dem Patchday als nicht konform meldet. <strong>An den Update-Richtlinien selbst ist nichts zu &auml;ndern</strong>; zu pr&uuml;fen sind Versionsvergleiche in Compliance-Regeln, Zuweisungsfiltern und eigenen Skripten, und zwar vor dem 08.12. <strong>Bei den Feldproblemen bewegt sich nichts</strong>: Der Startfehler durch <strong>PxHlpa64.sys</strong> bleibt best&auml;tigt und ohne Fix, obwohl Microsoft am 02.12. einen &bdquo;in den n&auml;chsten Tagen&ldquo; ank&uuml;ndigte, und das Out-of-Band-Update gegen die offenen SQL-Server-Verkn&uuml;pfungen ist den <strong>f&uuml;nfundzwanzigsten Tag</strong> nicht erschienen. <strong>Bei den Soll-St&auml;nden bewegt sich den zweiten Tag keine einzige Zeile</strong>: Windows&nbsp;11 25H2 bleibt auf KB5132061 vom 10.11., Server&nbsp;2025 auf KB5131080, Server&nbsp;2022 auf KB5131090, der Office Current Channel auf 2611 / 20625.20174 vom 01.12., Monthly Enterprise und Semi-Annual auf 2610 vom 10.11., FSLogix auf 26.08. <strong>Bei Citrix tr&auml;gt wieder nur eine von drei Quellen</strong>: &bdquo;CVAD What&rsquo;s new&ldquo; antwortet mit dem Seitenstand <strong>03.12.</strong> und best&auml;tigt 2603 als Current Release, aber ohne Release-Notes; die Produktmatrix liefert den neunten Tag <strong>kein einziges Tabellenfragment</strong>, und die Workspace-App-Seite f&auml;llt den sechsundvierzigsten Lauf aus. <strong>CVAD 2603 ist heute den siebenunddreissigsten Tag ohne Wartung.</strong> <strong>Bei Entra steht kein neuer Termin</strong>: Die SAP-SuccessFactors-Umstellung auf Workload-Identity-Authentifizierung bleibt der letzte datierte Posten, und seine Frist ist Ende November abgelaufen. <strong>Intune bleibt beim Service-Release 2611</strong>: Die Seite ist unver&auml;ndert am 01.12. nachgef&uuml;hrt, die j&uuml;ngste Woche vom 30.11. f&uuml;hrt nur einen iOS-Eintrag. Alles Weitere steht in den Kacheln darunter; lange Listen sind eingeklappt.</p></details>
       </div>
     </section>
 
-    <!-- ============ SOLL-STÄNDE ============ -->
+    <!-- ============ DIESE WOCHE TUN ============ -->
+    <section class="card wide">
+      <header>
+        <h2>Diese Woche tun</h2>
+        <span class="chip calc">Aus den Kacheln unten</span>
+      </header>
+      <div class="body">
+        <ol class="todo">
+          <li class="crit"><span class="due">Vor Patch Tuesday · bis Mo 07.12.</span><span class="w">Versionsvergleiche auf f&uuml;nfstellige Build-Revisionen pr&uuml;fen</span><span class="why">Compliance-Regeln, Zuweisungsfilter und Skripte mit Grenzen wie 10.0.26200.9999 melden Ger&auml;te ab dem 08.12. sonst falsch &middot; Releases &amp; Lebenszyklus</span></li>
+          <li class="crit"><span class="due">Sofort</span><span class="w">NetScaler auf 14.1-73.57 bzw. 13.1-64.39 bringen</span><span class="why">CVE-2026-88779 und -88772 sind aktiv ausgenutzt (CISA-KEV, Fristen verstrichen), dazu 17 CVEs mit CVSS 9.0+ &middot; Citrix- &amp; NetScaler-Radar</span></li>
+          <li><span class="due">Di 08.12. und danach</span><span class="w">Dezember-Sicherheitsupdate einplanen und verteilen</span><span class="why">Kein Preview-Update im Dezember, n&auml;chstes Update erst im Januar &middot; vorher Startfehler PxHlpa64.sys und SQL-Verkn&uuml;pfungen im Feld beachten &middot; Bekannte Probleme im Feld</span></li>
+        </ol>
+        <p class="note small">Die drei Punkte sind aus den Kacheln abgeleitet und rechnen nichts Eigenes: zuerst, was eine Frist in dieser Woche hat, dann aktiv Ausgenutztes, dann der Patchday.</p>
+      </div>
+    </section>
+
+    <!-- ============ SOLL-STAENDE ============ -->
     <section class="card wide">
       <header>
         <h2>Soll-Stände</h2>
@@ -441,12 +491,12 @@
 
         <div class="verdict warn">
           <span class="mark">Handlungsbedarf</span>
-          <p><strong>Der Feed ist frisch &mdash; und bringt sechs Neuzug&auml;nge, von denen genau einer Arbeit auf den Ger&auml;ten bedeutet.</strong> Beim Abruf am 06.12. um 16:30 nennt der Feed den Build-Zeitpunkt <strong>06.12.2026 08:22:46 UTC</strong>; der Einbruch vom 04.12., als alle Lesungen den &auml;lteren Build vom 26.10. lieferten, ist damit den zweiten Tag erledigt.</p>
-          <details class="more"><summary>Einordnung anzeigen</summary><p><strong>Der Posten, der z&auml;hlt, ist CVE-2026-21413</strong>: Codeausf&uuml;hrung in der <strong>Raw Image Extension</strong>, mit der Windows RAW-Bilddateien von Kameras anzeigt. Sie liegt auf Windows&nbsp;11 standardm&auml;ssig bereit, wird aber <strong>&uuml;ber den Microsoft Store aktualisiert und nicht &uuml;ber Windows Update</strong> &mdash; wo der Store gesperrt ist, kommt der Fix nicht von allein an, und auf non-persistenten Sitzungshosts h&auml;ngt der Stand am Image. <strong>Die anderen f&uuml;nf sind Fremd- oder Altposten</strong>: der DNSSEC-Ersch&ouml;pfungsangriff <strong>CVE-2023-50387</strong> (&bdquo;KeyTrap&ldquo;), der runc-Containerausbruch <strong>CVE-2024-21626</strong>, <strong>CVE-2024-21907</strong> in Newtonsoft.Json, die .NET-Core-Codeausf&uuml;hrung <strong>CVE-2021-24112</strong> von 2021 und eine weitere Revision des Brotli-Posten <strong>CVE-2026-111497</strong> vom 19.11. Keiner nennt ein Windows-, Office- oder Exchange-Produkt mit Fixstand; das ist Katalogpflege vor dem Patchday. <strong>Die Gesamtzahl bleibt unbelegt</strong>: Die erste Lesung z&auml;hlt 189 Posten, die zweite kam fr&uuml;her abgeschnitten an und konnte sie nicht best&auml;tigen &mdash; deshalb sind die Kennzahlen unten als Z&auml;hlung des lesbaren Teils der ersten Lesung ausgewiesen. <strong>In der Sache stimmen beide Lesungen &uuml;berein</strong>: dieselben zwanzig Eintr&auml;ge vom 06.12., darunter dieselben sechs ohne Chromium-Pr&auml;fix. Zur Chromium-Abgrenzung: Von den 189 gelesenen Posten tragen <strong>79 den Chromium-Pr&auml;fix</strong>, 110 nicht; die Auswertung verschluckt den Doppelpunkt hinter &bdquo;Chromium&ldquo; regelm&auml;ssig, deshalb wird hier auf das Pr&auml;fix selbst gez&auml;hlt und nicht auf die Schreibweise. <strong>Die Markierung bleibt auf Handlungsbedarf</strong>, unver&auml;ndert aus der Sache: Der Stapel vom 19.11. und vom 23.11. trifft Windows, Exchange, SharePoint und Office und ist nicht abgearbeitet &mdash; 21 Windows-Posten, 33 in Office und SharePoint, dazu <strong>CVE-2026-55007</strong>, die Codeausf&uuml;hrung im Exchange Server. <strong>N&auml;chster Patch Tuesday ist der 08.12.2026, in zwei Tagen</strong> &mdash; er bringt erstmals f&uuml;nfstellige Build-Revisionen, siehe die Lebenszyklus-Kachel; ein Dezember-Preview-Update f&auml;llt laut Message Center aus.</p></details>
+          <p><strong>Der Feed ist frisch &mdash; und bringt sechs Neuzug&auml;nge, von denen genau einer Arbeit auf den Ger&auml;ten bedeutet.</strong> Beim Abruf am 06.12. um 16:57 nennt der Feed unver&auml;ndert den Build-Zeitpunkt <strong>06.12.2026 08:22:46 UTC</strong>; der Einbruch vom 04.12., als alle Lesungen den &auml;lteren Build vom 26.10. lieferten, ist damit den zweiten Tag erledigt &mdash; eine von drei Lesungen dieses Laufs brachte allerdings erneut eine gespeicherte Kopie vom 26.10.</p>
+          <details class="more"><summary>Einordnung anzeigen</summary><p><strong>Der Posten, der z&auml;hlt, ist CVE-2026-21413</strong>: Codeausf&uuml;hrung in der <strong>Raw Image Extension</strong>, mit der Windows RAW-Bilddateien von Kameras anzeigt. Sie liegt auf Windows&nbsp;11 standardm&auml;ssig bereit, wird aber <strong>&uuml;ber den Microsoft Store aktualisiert und nicht &uuml;ber Windows Update</strong> &mdash; wo der Store gesperrt ist, kommt der Fix nicht von allein an, und auf non-persistenten Sitzungshosts h&auml;ngt der Stand am Image. <strong>Die anderen f&uuml;nf sind Fremd- oder Altposten</strong>: der DNSSEC-Ersch&ouml;pfungsangriff <strong>CVE-2023-50387</strong> (&bdquo;KeyTrap&ldquo;), der runc-Containerausbruch <strong>CVE-2024-21626</strong>, <strong>CVE-2024-21907</strong> in Newtonsoft.Json, die .NET-Core-Codeausf&uuml;hrung <strong>CVE-2021-24112</strong> von 2021 und eine weitere Revision des Brotli-Posten <strong>CVE-2026-111497</strong> vom 19.11. Keiner nennt ein Windows-, Office- oder Exchange-Produkt mit Fixstand; das ist Katalogpflege vor dem Patchday. <strong>Die Gesamtzahl bleibt vorsichtig ausgewiesen</strong>: Eine Lesung des frischen Builds z&auml;hlt 189 Posten, eine zweite best&auml;tigt den Build-Zeitpunkt, eine dritte lieferte eine gespeicherte Kopie vom 26.10. und z&auml;hlt nicht mit &mdash; deshalb sind die Kennzahlen unten als Z&auml;hlung des lesbaren Teils ausgewiesen. <strong>In der Sache stimmen die Lesungen des frischen Builds &uuml;berein</strong>: dieselben Eintr&auml;ge vom 06.12., darunter dieselben sechs ohne Chromium-Pr&auml;fix. Zur Chromium-Abgrenzung: Von den 189 gelesenen Posten tragen <strong>79 den Chromium-Pr&auml;fix</strong>, 110 nicht; die Auswertung verschluckt den Doppelpunkt hinter &bdquo;Chromium&ldquo; regelm&auml;ssig, deshalb wird hier auf das Pr&auml;fix selbst gez&auml;hlt und nicht auf die Schreibweise. <strong>Die Markierung bleibt auf Handlungsbedarf</strong>, unver&auml;ndert aus der Sache: Der Stapel vom 19.11. und vom 23.11. trifft Windows, Exchange, SharePoint und Office und ist nicht abgearbeitet &mdash; 21 Windows-Posten, 33 in Office und SharePoint, dazu <strong>CVE-2026-55007</strong>, die Codeausf&uuml;hrung im Exchange Server. <strong>N&auml;chster Patch Tuesday ist der 08.12.2026, in zwei Tagen</strong> &mdash; er bringt erstmals f&uuml;nfstellige Build-Revisionen, siehe die Lebenszyklus-Kachel; ein Dezember-Preview-Update f&auml;llt laut Message Center aus.</p></details>
         </div>
 
         <div>
-          <p class="kicker">Kennzahlen vom Feed-Stand 06.12.2026 08:22:46 UTC &middot; gez&auml;hlt im lesbaren Teil der ersten Lesung; die zweite kam fr&uuml;her abgeschnitten an und konnte die Gesamtzahl nicht best&auml;tigen</p>
+          <p class="kicker">Kennzahlen vom Feed-Stand 06.12.2026 08:22:46 UTC &middot; gez&auml;hlt im lesbaren Teil; von drei Lesungen um 16:57 trafen zwei den frischen Build, eine lieferte eine Kopie vom 26.10.</p>
           <dl class="rows">
             <dt class="first">Einträge im lesbaren Teil · gezählt</dt>
             <dd class="first">189 &middot; Stand 06.12. 08:22:46 UTC</dd>
@@ -778,14 +828,33 @@
           </div>
         </div>
 
+        <div>
+          <p class="kicker">NetScaler-Firmware-Check &middot; sicherer Build je Linie laut CTX697305 vom 12.11.2026</p>
+          <dl class="rows">
+            <dt class="first">14.1</dt>
+            <dd class="first">14.1-73.57 und h&ouml;her</dd>
+            <dt>13.1 &middot; EOM seit 15.09.2026</dt>
+            <dd>13.1-64.39 und h&ouml;her &middot; EOL 15.09.2027</dd>
+            <dt>14.1 FIPS</dt>
+            <dd>14.1-73.58 FIPS und h&ouml;her</dd>
+            <dt>13.1 FIPS / NDcPP</dt>
+            <dd>13.1-37.293 und h&ouml;her</dd>
+            <dt>12.1 und &auml;lter</dt>
+            <dd>im Bulletin nicht gef&uuml;hrt, ohne Support &middot; auf 14.1 wechseln</dd>
+            <dt>NetScaler Console</dt>
+            <dd>14.1-74.34</dd>
+          </dl>
+          <p class="note small">Ein Build unter diesem Stand ist von allen 28 CVEs des Bulletins betroffen; die aktiv ausgenutzten CVE-2026-88779 und -88772 sind mit abgedeckt.</p>
+        </div>
+
         <div class="verdict crit">
           <span class="mark">Sofort</span>
-          <p><strong>Die NVD antwortet den zw&ouml;lften Tag in Folge &mdash; und belegt heute noch mehr Fixst&auml;nde als gestern.</strong> Beide Abfragen kommen am 06.12. um 16:30 mit HTTP 200 durch und melden einundvierzig (Suchbegriff &bdquo;netscaler&ldquo;) beziehungsweise dreiundvierzig (&bdquo;citrix&ldquo;) Treffer &mdash; dieselben Gesamtzahlen wie an den Vortagen.</p>
+          <p><strong>Die NVD antwortet den zw&ouml;lften Tag in Folge &mdash; und belegt heute noch mehr Fixst&auml;nde als gestern.</strong> Beide Abfragen kommen am 06.12. um 16:57 mit HTTP 200 durch und melden einundvierzig (Suchbegriff &bdquo;netscaler&ldquo;) beziehungsweise dreiundvierzig (&bdquo;citrix&ldquo;) Treffer &mdash; dieselben Gesamtzahlen wie an den Vortagen.</p>
           <details class="more"><summary>Einordnung anzeigen</summary><p><strong>Lesbar sind 36 verschiedene CVE</strong>, zusammengef&uuml;hrt aus Kopf und Ende beider Antworten, vom Fensteranfang am 18./19.08. bis zum 13.11. Neu vollst&auml;ndig im lesbaren Teil sind heute die Schlussposten <strong>-111333, -111334 und -111335</strong>; -111334 (EPA/EPAS) tr&auml;gt darin ausdr&uuml;cklich <strong>9.3 kritisch</strong>, und alle drei verweisen auf das Advisory <strong>CTX697305</strong> mit demselben Fixstand wie die ganze Runde. <strong>Ein neuer Posten kommt dennoch nicht dazu</strong>: Der j&uuml;ngste Eintrag ist in beiden Abfragen weiterhin der 13.11., also 23 Tage alt; Z&auml;hlungen und Liste bleiben deshalb auf dem gepr&uuml;ften Stand vom 21.11. <strong>Die Markierung bleibt auf Sofort</strong>, und sie h&auml;ngt nicht an der Aktualit&auml;t der Liste: <strong>CVE-2026-88779</strong> ist aktiv ausgenutzt, steht im CISA-KEV, und seine Frist ist seit <strong>sechzig Tagen</strong> verstrichen &mdash; zwei Monate. Dazu kommen die drei weiteren KEV-Posten mit l&auml;ngst verstrichener Frist und die ganze Septemberwelle. <strong>Der Weg bleibt derselbe</strong>: 14.1-73.57 beziehungsweise 13.1-64.39 auf den Appliances, 14.1-74.34 auf der NetScaler Console &mdash; damit ist die Liste von oben bis unten abgedeckt.</p></details>
         </div>
 
         <div>
-          <p class="kicker">NVD am 06.12. erreichbar, 36 verschiedene CVE im lesbaren Teil &middot; Z&auml;hlungen vom gepr&uuml;ften Stand 21.11. &middot; Fenster 08.08.&ndash;06.12.2026</p>
+          <p class="kicker">NVD am 06.12. erreichbar, 36 gef&uuml;hrte CVE, im Lauf um 16:57 davon 30 lesbar &middot; Z&auml;hlungen vom gepr&uuml;ften Stand 21.11. &middot; Fenster 08.08.&ndash;06.12.2026</p>
           <dl class="rows">
             <dt class="first">Kritisch (9.0+)</dt>
             <dd class="first">17 · davon 9 vom 13.11.</dd>
@@ -860,7 +929,79 @@
         </div>
 
         <p class="note small">Quelle ist die NVD-Datenbank (Suchbegriffe &bdquo;netscaler&ldquo; und &bdquo;citrix&ldquo;), Fenster <strong>08.08. bis 06.12.2026</strong>, beide Ergebnislisten zusammengef&uuml;hrt und nach CVE-ID entdoppelt.</p>
-        <details class="more"><summary>Einordnung anzeigen</summary><p class="note small"><strong>Heute antworten beide Abfragen mit HTTP 200</strong> und melden einundvierzig beziehungsweise dreiundvierzig Treffer &mdash; dieselben Gesamtzahlen wie an den Vortagen. <strong>Lesbar sind 36 verschiedene CVE</strong>: achtundzwanzig Posten aus der NetScaler-Abfrage, einunddreissig aus der Citrix-Abfrage, zusammengef&uuml;hrt und entdoppelt 36 &mdash; gelesen wurden Kopf und Ende beider Antworten, nur die Mitte bleibt verdeckt. Die gelesenen Zeilen reichen vom <strong>18./19.08.</strong> bis zum <strong>13.11.</strong> und best&auml;tigen die hier gef&uuml;hrten Angaben &mdash; f&uuml;r die Eintr&auml;ge der Novemberrunde ausdr&uuml;cklich den Fixstand <strong>14.1-73.57</strong> beziehungsweise <strong>13.1-64.39</strong> samt der FIPS-St&auml;nde 14.1-73.58 und 13.1-37.293, alle unter Verweis auf das Advisory <strong>CTX697305</strong>. <strong>Ein neuer Eintrag kommt nicht dazu</strong>, deshalb bleiben Z&auml;hlungen und Liste auf dem vollst&auml;ndig gepr&uuml;ften Stand vom <strong>21.11.</strong>; der j&uuml;ngste belegte Posten ist der <strong>13.11.</strong> und damit 23 Tage alt. <strong>Dass die Novemberrunde seit drei Wochen die letzte ist</strong>, spricht f&uuml;r eine ruhige Lage bei Citrix &mdash; nicht f&uuml;r eine l&uuml;ckenhafte Quelle. <strong>Vier Posten stehen im CISA-KEV</strong> &mdash; CVE-2026-19490, -88771, -88772 und -88779 &mdash;, bei allen vier ist die Behebungsfrist verstrichen; bei letzterem ist die Frist seit sechzig Tagen abgelaufen. <strong>Die Produktmatrix tr&auml;gt den neunten Tag nichts bei</strong>: Sie liefert kein einziges Tabellenfragment, die Fristen in der Lebenszyklus-Kachel stehen deshalb auf dem gepr&uuml;ften Stand. Die Schweregrade stammen aus der NVD (CVSS v3.1, wo vorhanden, sonst der Herstellerwert nach v4.0); Posten mit Status &bdquo;Awaiting Analysis&ldquo; tragen nur den Herstellerwert.</p></details>
+        <details class="more"><summary>Einordnung anzeigen</summary><p class="note small"><strong>Heute antworten beide Abfragen mit HTTP 200</strong> und melden einundvierzig beziehungsweise dreiundvierzig Treffer &mdash; dieselben Gesamtzahlen wie an den Vortagen. <strong>Lesbar sind in diesem Lauf 30 verschiedene CVE</strong>: zweiundzwanzig Posten aus der NetScaler-Abfrage, f&uuml;nfundzwanzig aus der Citrix-Abfrage, zusammengef&uuml;hrt und entdoppelt 30 &mdash; die Antworten brachen fr&uuml;her ab als um 16:30, gelesen ist nur der Kopf beider Listen. Alle 30 sind bereits hier gef&uuml;hrt, deshalb bleiben Z&auml;hlungen und Liste auf den 36 des vollst&auml;ndig gepr&uuml;ften Stands. Die gelesenen Zeilen reichen vom <strong>18./19.08.</strong> bis zum <strong>13.11.</strong> und best&auml;tigen die hier gef&uuml;hrten Angaben &mdash; f&uuml;r die Eintr&auml;ge der Novemberrunde ausdr&uuml;cklich den Fixstand <strong>14.1-73.57</strong> beziehungsweise <strong>13.1-64.39</strong> samt der FIPS-St&auml;nde 14.1-73.58 und 13.1-37.293, alle unter Verweis auf das Advisory <strong>CTX697305</strong>. <strong>Ein neuer Eintrag kommt nicht dazu</strong>, deshalb bleiben Z&auml;hlungen und Liste auf dem vollst&auml;ndig gepr&uuml;ften Stand vom <strong>21.11.</strong>; der j&uuml;ngste belegte Posten ist der <strong>13.11.</strong> und damit 23 Tage alt. <strong>Dass die Novemberrunde seit drei Wochen die letzte ist</strong>, spricht f&uuml;r eine ruhige Lage bei Citrix &mdash; nicht f&uuml;r eine l&uuml;ckenhafte Quelle. <strong>Vier Posten stehen im CISA-KEV</strong> &mdash; CVE-2026-19490, -88771, -88772 und -88779 &mdash;, bei allen vier ist die Behebungsfrist verstrichen; bei letzterem ist die Frist seit sechzig Tagen abgelaufen. <strong>Die Produktmatrix tr&auml;gt den neunten Tag nichts bei</strong>: Sie liefert kein einziges Tabellenfragment, die Fristen in der Lebenszyklus-Kachel stehen deshalb auf dem gepr&uuml;ften Stand. Die Schweregrade stammen aus der NVD (CVSS v3.1, wo vorhanden, sonst der Herstellerwert nach v4.0); Posten mit Status &bdquo;Awaiting Analysis&ldquo; tragen nur den Herstellerwert.</p></details>
+      </div>
+    </section>
+
+    <!-- ============ SERVICE HEALTH ============ -->
+    <section class="card">
+      <header>
+        <h2>Service Health</h2>
+        <span class="chip live"><span class="dot"></span>Statusseiten</span>
+      </header>
+      <div class="body">
+        <div class="health">
+          <div class="hl ok"><span class="dotl"></span><span class="n">Citrix Cloud &middot; keine offene St&ouml;rung</span><span class="s">Feed vom 06.12. 00:36 UTC &middot; letzter Vorfall 26.09. (NetScaler Console, behoben)</span></div>
+          <div class="hl ok"><span class="dotl"></span><span class="n">Microsoft Azure &middot; keine aktive Meldung</span><span class="s">Statusfeed leer, Stand 06.12. 07:55 UTC</span></div>
+          <div class="hl"><span class="dotl"></span><span class="n">Microsoft 365 / Entra &middot; keine &ouml;ffentliche Meldung</span><span class="s">status.cloud.microsoft am 06.12. ohne Vorfall &middot; mandantenbezogene St&ouml;rungen nur im Admin Center sichtbar</span></div>
+        </div>
+        <p class="note small">Gr&uuml;n heisst: die &ouml;ffentliche Statusseite meldet nichts. Grau heisst: die Seite zeigt nur grosse Ausf&auml;lle, der eigene Mandant kann trotzdem betroffen sein.</p>
+      </div>
+    </section>
+
+    <!-- ============ SCHWACHSTELLEN ALLGEMEIN ============ -->
+    <section class="card">
+      <header>
+        <h2>Schwachstellen-Lage</h2>
+        <span class="chip live"><span class="dot"></span>CISA-KEV &middot; Meldungen</span>
+      </header>
+      <div class="body">
+
+        <div>
+          <p class="kicker">CISA-KEV &middot; Treffer im eigenen Stack (Microsoft, Citrix, Azure)</p>
+          <dl class="rows">
+            <dt class="first">CVE-2026-139934 &middot; Azure API Management</dt>
+            <dd class="first">KEV 04.12. &middot; Frist 07.12. &middot; nur Classic-Tier</dd>
+            <dt>CVE-2026-88779 &middot; NetScaler ADC/Gateway</dt>
+            <dd>KEV &middot; Frist verstrichen</dd>
+            <dt>CVE-2026-88772 &middot; NetScaler ADC/Gateway</dt>
+            <dd>KEV &middot; Frist 30.09.2026 verstrichen</dd>
+          </dl>
+        </div>
+
+        <div class="verdict warn">
+          <span class="mark">Pr&uuml;fen</span>
+          <p><strong>Neu f&uuml;r den eigenen Stack ist nur Azure API Management.</strong> Wer APIM im Classic-Tier betreibt: Microsoft hat am 19.11. serverseitig behoben, die bereits gespeicherten Secrets und die referenzierten Key-Vault-Secrets m&uuml;ssen trotzdem rotiert werden.</p>
+        </div>
+
+        <div>
+          <p class="kicker">Neueste gemeldete Schwachstellen &middot; Apps und Systeme allgemein &middot; Stand 06.12.2026</p>
+          <ul class="items scored">
+            <li class="sev-crit"><span class="stripe"></span><span class="cve">CVE-2026-139934</span><span class="t">Microsoft Azure API Management</span><span class="score crit">9.8</span><span class="meta">04.12.2026 &middot; <strong>Aktiv ausgenutzt, CISA-KEV.</strong> Unauthentifizierte Verwaltungsaktionen inklusive Secrets &middot; nur Classic-Tier &middot; Secrets rotieren</span></li>
+            <li class="sev-crit"><span class="stripe"></span><span class="cve">CVE-2026-136858</span><span class="t">JetBrains TeamCity On-Premises</span><span class="score crit">9.1</span><span class="meta">02.12.2026 &middot; <strong>Aktiv ausgenutzt</strong> einen Tag nach Bekanntgabe. Angreifer geben sich als Build-Agent aus und greifen Build-Secrets ab &middot; behoben in 2026.1.7, 2026.2.3, 2026.3</span></li>
+            <li class="sev-crit"><span class="stripe"></span><span class="cve">CVE-2026-132165</span><span class="t">Drupal Core</span><span class="score crit">9.8</span><span class="meta">04.12.2026 &middot; <strong>Aktiv ausgenutzt.</strong> &Uuml;bernahme &uuml;ber den Installer, dazu CVE-2026-136716 &middot; behoben in 11.4.14, 11.3.23, 10.6.23</span></li>
+            <li class="sev-crit"><span class="stripe"></span><span class="cve">CVE-2026-80325</span><span class="t">Ping Identity PingIDM</span><span class="score crit">9.3</span><span class="meta">04.12.2026 &middot; <strong>CISA-KEV, Frist 07.12.</strong> Skriptausf&uuml;hrung auf dem IDM-Server, dazu Rechteausweitung CVE-2026-80326</span></li>
+            <li class="sev-crit"><span class="stripe"></span><span class="cve">CVE-2026-61500</span><span class="t">Rejetto HTTP File Server</span><span class="score crit">9.5</span><span class="meta">01.12.2026 &middot; <strong>CISA-KEV, Frist 03.12.</strong> Gef&auml;lschte Admin-Cookies f&uuml;hren zu Codeausf&uuml;hrung &middot; 3.0.0 bis 3.2.0</span></li>
+            <li class="sev-crit"><span class="stripe"></span><span class="cve">CVE-2026-121827</span><span class="t">ManageEngine Applications Manager</span><span class="score crit">9.8</span><span class="meta">05.12.2026 &middot; Unauthentifizierte Befehlsausf&uuml;hrung &uuml;ber den Management-Socket</span></li>
+          </ul>
+          <details class="more">
+            <summary>Weitere 10 Eintr&auml;ge anzeigen</summary>
+            <ul class="items scored">
+            <li class="sev-crit"><span class="stripe"></span><span class="cve">CVE-2026-87887</span><span class="t">Acronis Backup (cPanel/Plesk)</span><span class="score crit">9.5</span><span class="meta">Woche bis 06.12. &middot; CISA-KEV &middot; fehlerhafte Autorisierung legt vertrauliche Daten offen</span></li>
+            <li class="sev-crit"><span class="stripe"></span><span class="cve">CVE-2026-125160</span><span class="t">TYPO3 CMS</span><span class="score crit">9.5</span><span class="meta">Woche bis 06.12. &middot; CISA-KEV &middot; Informationsabfluss &uuml;ber Upload-URLs</span></li>
+            <li class="sev-crit"><span class="stripe"></span><span class="cve">CVE-2026-103406</span><span class="t">HPE Juniper Session Smart Router / Conductor</span><span class="score crit">9.8</span><span class="meta">25.11.2026 &middot; CISA-KEV &middot; Befehlsausf&uuml;hrung als root</span></li>
+            <li class="sev-crit"><span class="stripe"></span><span class="cve">CVE-2026-133469</span><span class="t">Vates Xen Orchestra</span><span class="score crit">9.8</span><span class="meta">25.11.2026 &middot; CISA-KEV &middot; Authentifizierungsumgehung &middot; behoben ab 6.9.2 und 6.10.1</span></li>
+            <li class="sev-crit"><span class="stripe"></span><span class="cve">CVE-2026-133323</span><span class="t">Mitel MiCollab</span><span class="score crit">10.0</span><span class="meta">25.11.2026 &middot; CISA-KEV &middot; Befehlsinjektion, mit vier weiteren MiCollab-L&uuml;cken</span></li>
+            <li class="sev-high"><span class="stripe"></span><span class="cve">CVE-2026-135458</span><span class="t">GitHub Enterprise Server</span><span class="score high">8.5</span><span class="meta">05.12.2026 &middot; Pfadtraversierung in der Git-LFS-Pr&uuml;fung, SSRF bis Root-Codeausf&uuml;hrung</span></li>
+            <li class="sev-high"><span class="stripe"></span><span class="cve">CVE-2026-93023</span><span class="t">Veeam Backup &amp; Replication</span><span class="score high">8.2</span><span class="meta">05.12.2026 &middot; SSRF zwingt den Server zur Anmeldung an einem fremden Host</span></li>
+            <li class="sev-high"><span class="stripe"></span><span class="cve">CVE-2026-81135</span><span class="t">Dell Secure Connect Gateway VE</span><span class="score high">8.8</span><span class="meta">05.12.2026 &middot; Befehlsinjektion durch lokale Benutzer</span></li>
+            <li class="sev-high"><span class="stripe"></span><span class="cve">CVE-2026-92728</span><span class="t">Red Hat Enterprise Linux (GRUB2)</span><span class="score high">8.1</span><span class="meta">05.12.2026 &middot; Heap-&Uuml;berlauf im DNS-Parser beim Booten</span></li>
+            <li class="sev-high"><span class="stripe"></span><span class="cve">CVE-2026-145366</span><span class="t">Istio</span><span class="score high">8.2</span><span class="meta">05.12.2026 &middot; Zertifikatspr&uuml;fung erlaubt gef&auml;lschte Identit&auml;ten</span></li>
+            </ul>
+          </details>
+        </div>
+
+        <p class="note small">Quellen: CISA-KEV-Zug&auml;nge der letzten zwei Wochen und die CVE-Tagesmeldungen vom 05.12. (CVSS 8.0+). Sortiert: aktiv ausgenutzt zuerst, dann nach Datum. Microsoft- und Citrix-Eintr&auml;ge stehen ausf&uuml;hrlich in ihren eigenen Kacheln.</p>
       </div>
     </section>
 
@@ -1062,6 +1203,38 @@
        
        </div>
 
+      </div>
+    </section>
+
+    <!-- ============ LEBENSZYKLUS-ZEITACHSE ============ -->
+    <section class="card wide">
+      <header>
+        <h2>Lebenszyklus-Zeitachse</h2>
+        <span class="chip calc">Aus den Kacheln oben</span>
+      </header>
+      <div class="body">
+        <div class="tl" id="tl"></div>
+        <script type="application/json" id="tl-data">
+[
+ {"d":"2027-01-12","k":"Windows","t":"Server 2016 / Win 10 LTSC 2021 &middot; Update-Ende (Quelle nennt teils 13.01.)"},
+ {"d":"2027-01-12","k":"Windows","t":"ReFS-H&auml;rtung Wechselmedien &middot; Durchsetzung"},
+ {"d":"2027-02-01","k":"Intune","t":"Autopatch Client Broker wird ab Februar entfernt"},
+ {"d":"2027-03-23","k":"Citrix","t":"CVAD 2203 LTSR &middot; End of Life"},
+ {"d":"2027-05-01","k":"Windows","t":"NTLM-Signierung &middot; Beginn der Durchsetzungsphase (Mai)"},
+ {"d":"2027-05-17","k":"Windows","t":"Windows-Update-Zertifikate laufen ab (17.05. / 19.06.)"},
+ {"d":"2027-06-29","k":"Citrix","t":"CVAD 2511 &middot; End of Life"},
+ {"d":"2027-06-30","k":"Intune","t":"Health Attestation wechselt auf Azure Attestation (1. Halbjahr)"},
+ {"d":"2027-09-15","k":"Citrix","t":"NetScaler 13.1 &middot; End of Life"},
+ {"d":"2027-10-12","k":"Windows","t":"Windows 11 24H2 Ent./Edu. &middot; Update-Ende"},
+ {"d":"2027-10-30","k":"Citrix","t":"CVAD 2603 &middot; End of Life"},
+ {"d":"2028-08-18","k":"Citrix","t":"CVAD 2507 LTSR &middot; End of Life"},
+ {"d":"2029-04-15","k":"Citrix","t":"CVAD 2402 LTSR &middot; End of Life"},
+ {"d":"2029-08-08","k":"Citrix","t":"NetScaler 14.1 &middot; End of Maintenance"},
+ {"d":"2029-08-17","k":"Citrix","t":"CVAD 2607 LTSR &middot; End of Life"},
+ {"d":"2031-10-14","k":"Windows","t":"Windows Server 2022 &middot; Extended Support endet"}
+]
+        </script>
+        <p class="note small">Nur k&uuml;nftige Termine, n&auml;chster zuerst. Der Balken zeigt die Restzeit auf einer Skala von drei Jahren; rot unter 30 Tagen, gelb unter 180. FSLogix und die Office-Kan&auml;le haben keine festen Enddaten und fehlen deshalb. Bereits verstrichen: CVAD 2603 EOM (30.10.2026), NetScaler 13.1 EOM (15.09.2026), SAP-SuccessFactors-Basic-Auth in Entra (Nov. 2026).</p>
       </div>
     </section>
 
@@ -1315,6 +1488,31 @@
   lage('lage-eol', eolLeft, 14);        // Zahl kommt aus countdown('eol-days', …) oben
   lage('lage-pt',  days,    null, 3);
   lage('lage-cvad', Math.max(0, Math.round((today - new Date(Date.UTC(2026,9,30))) / 86400000)));  // CVAD 2603 EOM 30.10.2026
+  // Lebenszyklus-Zeitachse aus #tl-data aufbauen.
+  (function(){
+    var box = document.getElementById('tl'), src = document.getElementById('tl-data');
+    if (!box || !src) return;
+    var items; try { items = JSON.parse(src.textContent); } catch (e) { return; }
+    var span = 3 * 365;
+    items.map(function(x){
+      var p = x.d.split('-');
+      var t = new Date(Date.UTC(+p[0], +p[1]-1, +p[2]));
+      return {x:x, left:Math.round((t - today) / 86400000)};
+    }).filter(function(o){ return o.left >= 0; })
+      .sort(function(a,b){ return a.left - b.left; })
+      .forEach(function(o){
+        var p = o.x.d.split('-');
+        var row = document.createElement('div');
+        row.className = 'row' + (o.left <= 30 ? ' crit' : o.left <= 180 ? ' warn' : '');
+        var w = Math.max(2, Math.min(100, 100 - o.left / span * 100));
+        row.innerHTML = '<span class="d">' + p[2] + '.' + p[1] + '.' + p[0] + '</span>' +
+          '<span class="t"><span class="tag">' + o.x.k + '</span>' + o.x.t + '</span>' +
+          '<span class="bar"><i style="width:' + w.toFixed(1) + '%"></i></span>' +
+          '<span class="left">' + o.left + ' T</span>';
+        box.appendChild(row);
+      });
+  })();
+
   // Beim Drucken alle eingeklappten Teile öffnen.
   window.addEventListener('beforeprint', function(){
     document.querySelectorAll('details.more').forEach(function(d){ d.setAttribute('open',''); });

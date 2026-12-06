@@ -24,20 +24,22 @@ legt den Rahmen temporär um eine Kopie, nicht um das Original.
 Der einzige externe Verweis ist Google Fonts (IBM Plex Sans / Mono). CSS und JavaScript
 stehen inline; es gibt keinen Build-Schritt und keine Abhängigkeiten.
 
-## Die sieben Kacheln
+## Die elf Kacheln
 
 1. **Lage heute** — fünf Zahlen: kritische Citrix-CVEs, Tage ohne CVAD-Wartung,
    offene Feldprobleme, Tage bis zur nächsten Lebenszyklus-Frist, Tage bis Patch Tuesday.
-   Diese Kachel rechnet nichts Eigenes, sie hebt nur hervor, was darunter steht.
-2. **Soll-Stände** — Zielversionen zum Abgleich: Windows 11, Server 2025/2022,
-   drei M365-Apps-Kanäle, Workspace App, CVAD, NetScaler-Firmware, FSLogix.
-3. **Microsoft Patch- & Security-Radar** — MSRC-Feed, Nicht-Chromium-CVEs, Verdict.
-4. **Citrix- & NetScaler-Radar** — NVD-Abfragen, CVEs nach Schweregrad, CISA-KEV-Posten.
-5. **Releases & Lebenszyklus** — Microsoft (Message Center, Fristen, Entra) und
-   Citrix (Support-Fristen, Current Release, Workspace App).
-6. **Bekannte Probleme im Feld** — Windows 11 Client und Windows Server, je mit
-   Status, auslösendem KB und Einordnung für die Sitzungsworker.
-7. **Intune** — Service-Release, Windows-relevante Änderungen, Plan for Change.
+2. **Diese Woche tun** — die drei dringendsten Aufgaben, abgeleitet aus den Kacheln.
+3. **Soll-Stände** — Zielversionen: Windows 11, Server 2025/2022, M365-Apps-Kanäle,
+   Workspace App, CVAD, NetScaler-Firmware, FSLogix.
+4. **Microsoft Patch- & Security-Radar** — MSRC-Feed, Nicht-Chromium-CVEs, Verdict.
+5. **Citrix- & NetScaler-Radar** — NVD-Abfragen, CVEs nach Schweregrad, Firmware-Check je Linie.
+6. **Service Health** — Citrix Cloud, Azure, Microsoft 365/Entra als Ampel.
+7. **Schwachstellen-Lage** — CISA-KEV-Treffer im eigenen Stack und die neuesten
+   gemeldeten Schwachstellen allgemein.
+8. **Releases & Lebenszyklus** — Microsoft und Citrix, Fristen, Entra.
+9. **Lebenszyklus-Zeitachse** — alle künftigen Termine, nächster zuerst (JS aus JSON).
+10. **Bekannte Probleme im Feld** — Windows 11 Client und Windows Server.
+11. **Intune** — Service-Release, Windows-relevante Änderungen, Plan for Change.
 
 ## Quellen
 
@@ -51,7 +53,9 @@ ausdrücklich als älterer Stand ausgewiesen.
 - Windows Release Health (11 25H2, Server 2025, Server 2022)
 - Microsoft 365 Apps Update-Kanäle und Referenztabelle „Update history by date"
 - Intune What's new, Entra ID What's new, FSLogix What's new
-- docs.citrix.com (CVAD What's new, Workspace App), Citrix Product Matrix
+- docs.citrix.com (CVAD What's new, Workspace App), Citrix Product Matrix, NetScaler Security Bulletins
+- Statusseiten Citrix Cloud, Azure, Microsoft 365
+- CISA-KEV und CVE-Tagesübersichten
 
 ## Konventionen
 
