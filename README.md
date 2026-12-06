@@ -24,22 +24,26 @@ legt den Rahmen temporär um eine Kopie, nicht um das Original.
 Der einzige externe Verweis ist Google Fonts (IBM Plex Sans / Mono). CSS und JavaScript
 stehen inline; es gibt keinen Build-Schritt und keine Abhängigkeiten.
 
-## Die elf Kacheln
+## Die zwölf Kacheln
+
+Ganz oben steht eine Kurzlage: Zahl der dringenden Punkte, neue Einträge seit gestern
+und geschätzte Lesezeit. Einträge vom Stand-Tag oder Vortag tragen ein „neu".
 
 1. **Lage heute** — fünf Zahlen: kritische Citrix-CVEs, Tage ohne CVAD-Wartung,
    offene Feldprobleme, Tage bis zur nächsten Lebenszyklus-Frist, Tage bis Patch Tuesday.
 2. **Diese Woche tun** — die drei dringendsten Aufgaben, abgeleitet aus den Kacheln.
-3. **Soll-Stände** — Zielversionen: Windows 11, Server 2025/2022, M365-Apps-Kanäle,
+3. **Wochenrückblick** — montags die fünf wichtigsten Ereignisse der Vorwoche.
+4. **Soll-Stände** — Zielversionen: Windows 11, Server 2025/2022, M365-Apps-Kanäle,
    Workspace App, CVAD, NetScaler-Firmware, FSLogix.
-4. **Microsoft Patch- & Security-Radar** — MSRC-Feed, Nicht-Chromium-CVEs, Verdict.
-5. **Citrix- & NetScaler-Radar** — NVD-Abfragen, CVEs nach Schweregrad, Firmware-Check je Linie.
-6. **Service Health** — Citrix Cloud, Azure, Microsoft 365/Entra als Ampel.
-7. **Schwachstellen-Lage** — CISA-KEV-Treffer im eigenen Stack und die neuesten
+5. **Microsoft Patch- & Security-Radar** — MSRC-Feed, Nicht-Chromium-CVEs, Verdict.
+6. **Citrix- & NetScaler-Radar** — NVD-Abfragen, CVEs nach Schweregrad, Firmware-Check je Linie.
+7. **Service Health · Warnlage Schweiz** — Citrix Cloud, Azure, Microsoft 365/Entra als Ampel, dazu die BACS-Warnungen.
+8. **Schwachstellen-Lage** — CISA-KEV-Treffer im eigenen Stack und die neuesten
    gemeldeten Schwachstellen allgemein.
-8. **Releases & Lebenszyklus** — Microsoft und Citrix, Fristen, Entra.
-9. **Lebenszyklus-Zeitachse** — alle künftigen Termine, nächster zuerst (JS aus JSON).
-10. **Bekannte Probleme im Feld** — Windows 11 Client und Windows Server.
-11. **Intune** — Service-Release, Windows-relevante Änderungen, Plan for Change.
+9. **Releases & Lebenszyklus** — Microsoft und Citrix, Fristen, Entra, neue Citrix-Releases.
+10. **Lebenszyklus-Zeitachse** — alle künftigen Termine, nächster zuerst (JS aus JSON).
+11. **Bekannte Probleme im Feld** — Windows 11 Client und Windows Server.
+12. **Intune** — Service-Release, Windows-relevante Änderungen, Plan for Change.
 
 ## Quellen
 
@@ -55,7 +59,8 @@ ausdrücklich als älterer Stand ausgewiesen.
 - Intune What's new, Entra ID What's new, FSLogix What's new
 - docs.citrix.com (CVAD What's new, Workspace App), Citrix Product Matrix, NetScaler Security Bulletins
 - Statusseiten Citrix Cloud, Azure, Microsoft 365
-- CISA-KEV und CVE-Tagesübersichten
+- CISA-KEV und CVE-Tagesübersichten, EPSS (FIRST)
+- BACS (bacs.admin.ch, „Im Fokus")
 
 ## Konventionen
 
