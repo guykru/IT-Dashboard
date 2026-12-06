@@ -7,13 +7,13 @@ Auftragstext mit sich. Diese Datei ist die Kopie zum Nachlesen und zum Wiederauf
 ## Aufbau
 
     GitHub guykru/IT-Dashboard (main)
-      index.html           → https://claude.ai/artifact/CvJadMUAfK1KZs8oBx2LV5
-    AI_Projects/Dashboards/ (Mac)
-      it-dashboard.html    → alte Vorlage, wird vom neuen Task nicht mehr benutzt
+      it-dashboard.html    → https://claude.ai/artifact/CvJadMUAfK1KZs8oBx2LV5
       AUFTRAG-taeglich.md  → diese Datei
+      README.md, preview.png
+    AI_Projects/Dashboards/ (Mac) → Kopie, wird vom neuen Task nicht mehr gelesen
 
-Seit 06.12.2026 ist das Repository die Vorlage. index.html ist ein vollständiges
-Dokument (doctype, charset, viewport); es geht unverändert ins Artifact und nach GitHub.
+Seit 06.12.2026 ist das Repository die Vorlage. it-dashboard.html beginnt bewusst mit
+<title> und hat keinen Seitenrahmen; der kommt nur in die veröffentlichte Kopie.
 
 ## Der Task
 
@@ -28,18 +28,18 @@ Dokument (doctype, charset, viewport); es geht unverändert ins Artifact und nac
 
 Aktualisiere Guys IT Dashboard mit frischen Daten. Antworte auf Deutsch (Schweizer Konventionen, kein ß).
 
-Die Vorlage ist die Datei index.html im GitHub-Repository guykru/IT-Dashboard (Branch main, Repository-Wurzel). Sie wird im geklonten Repository bearbeitet, danach als neue Version in ein bestehendes Artifact auf claude.ai veröffentlicht und als Commit nach main geschoben:
-  guykru/IT-Dashboard:index.html → https://claude.ai/artifact/CvJadMUAfK1KZs8oBx2LV5
+Die Vorlage ist die Datei it-dashboard.html im GitHub-Repository guykru/IT-Dashboard (Branch main, Repository-Wurzel). Sie wird im geklonten Repository bearbeitet, danach als neue Version in ein bestehendes Artifact auf claude.ai veröffentlicht und als Commit nach main geschoben:
+  guykru/IT-Dashboard:it-dashboard.html → https://claude.ai/artifact/CvJadMUAfK1KZs8oBx2LV5
 
 Das frühere Meilen Dashboard (Naturpool, Garten, Veranstaltungen) ist abgeschafft: Artifact und Vorlage sind gelöscht. Lege es nicht neu an und suche nicht danach.
 
 SCHRITT 0 — Vorlage lesen und Ergebnis ausdrücklich melden:
-Das Repository guykru/IT-Dashboard klonen und index.html lesen. Schlägt das fehl (Repository nicht angehängt, Datei fehlt): SOFORT ABBRECHEN, nichts veröffentlichen, nichts pushen, und melden, dass die Vorlage nicht erreichbar war. Niemals eine Seite aus dem Gedächtnis neu bauen. Die Datei im Repository ist immer die Wahrheit; niemals den Artifact-Inhalt als Arbeitsgrundlage nehmen.
+Das Repository guykru/IT-Dashboard klonen und it-dashboard.html lesen. Schlägt das fehl (Repository nicht angehängt, Datei fehlt): SOFORT ABBRECHEN, nichts veröffentlichen, nichts pushen, und melden, dass die Vorlage nicht erreichbar war. Niemals eine Seite aus dem Gedächtnis neu bauen. Die Datei im Repository ist immer die Wahrheit; niemals den Artifact-Inhalt als Arbeitsgrundlage nehmen.
 
-Grundregel: Die Seite enthält ausschliesslich real abgerufene oder berechnete Werte. Niemals Beispiel-, Platzhalter- oder Demo-Daten. Lässt sich eine einzelne Quelle nicht abrufen, bleibt der alte Wert stehen und wird im Text als älterer Stand ausgewiesen. Struktur, CSS und Aufbau der Datei NICHT verändern, nur Datenwerte — deshalb ausschliesslich gezielte Ersetzungen verwenden, nie die ganze Datei neu schreiben; am sichersten mit einem kurzen Python-Skript, das jede Ersetzung auf genau einen Treffer prüft und sonst abbricht. Die Datei ist ein vollständiges Dokument: Sie beginnt mit <!doctype html> und hat einen <head> mit charset und viewport. Diesen Rahmen nicht verändern.
+Grundregel: Die Seite enthält ausschliesslich real abgerufene oder berechnete Werte. Niemals Beispiel-, Platzhalter- oder Demo-Daten. Lässt sich eine einzelne Quelle nicht abrufen, bleibt der alte Wert stehen und wird im Text als älterer Stand ausgewiesen. Struktur, CSS und Aufbau der Datei NICHT verändern, nur Datenwerte — deshalb ausschliesslich gezielte Ersetzungen verwenden, nie die ganze Datei neu schreiben; am sichersten mit einem kurzen Python-Skript, das jede Ersetzung auf genau einen Treffer prüft und sonst abbricht. Die Datei beginnt bewusst mit <title> und hat keinen <html>/<head>/<body>-Rahmen. Diesen Rahmen niemals in die Datei im Repository schreiben; er kommt nur in die Kopie, die veröffentlicht wird (Schritt 4b).
 
 Schreibregeln (gegen Textwucherung und Widersprüche):
-   - Jede Tatsache steht an genau einer Stelle. Die Notizen (p.note) verweisen auf die Liste, statt sie nachzuerzählen. Eine Notiz hat höchstens rund 600 Zeichen, der .s-Text eines Lage-Felds höchstens 80 Zeichen.
+   - Jede Tatsache steht an genau einer Stelle. Die Notizen (p.note) verweisen auf die Liste, statt sie nachzuerzählen. Offen steht von einer Einordnung nur der erste Satz; der Rest liegt in <details class="more"><summary>Einordnung anzeigen</summary>…</details> und hat höchstens rund 600 Zeichen. Der .s-Text eines Lage-Felds hat höchstens 80 Zeichen.
    - Keine Altersangaben und Laufzähler in Worten („zweiundzwanzig Tage alt", „seit 45 Läufen"). Das Datum genügt.
    - Was sich täglich von selbst ändert (Tage bis zu einer Frist), rechnet das JavaScript der Seite; dafür nie eine Zahl in den Text schreiben.
 
@@ -64,7 +64,7 @@ Schreibregeln (gegen Textwucherung und Widersprüche):
 
 2. it-dashboard.html, sieben Kacheln. Grundsatz für diese Seite: Übersicht vor Vollständigkeit. Die Seite soll rund zehn Bildschirmhöhen nicht überschreiten; wächst sie darüber, lieber stärker einklappen als Inhalte streichen.
    - Zeitstempel "Stand" oben (Europe/Zurich).
-   - "Lage heute" (oberste Kachel, Klasse .lage mit fünf .lt-Feldern): die fünf Zahlen, die über Handeln oder Abwarten entscheiden — kritische Citrix-CVEs, Tage bis zur nächsten Citrix-Frist, offene Feldprobleme (Client + Server), Tage bis zur nächsten Lebenszyklus-Frist, Tage bis Patch Tuesday. Jedes Feld trägt .lt crit, .lt warn oder .lt ok, passend zur Lage. Die drei JS-gefüllten Felder heissen #lage-ns (aus countdown('ns-days', …)), #lage-eol (aus countdown('eol-days', …)) und #lage-pt; ihre Farbe setzt das Skript. Ist eine Frist verstrichen, das Zieldatum im jeweiligen countdown(…)-Aufruf auf die nächste Frist setzen und den Kommentar dahinter nachführen. Die Zahlen müssen mit den Kacheln darunter übereinstimmen — diese Kachel rechnet nichts Eigenes, sie hebt nur hervor.
+   - "Lage heute" (oberste Kachel, Klasse .lage mit fünf .lt-Feldern): die fünf Zahlen, die über Handeln oder Abwarten entscheiden — kritische Citrix-CVEs, Tage ohne CVAD-Wartung (bzw. bis zur nächsten Citrix-Frist), offene Feldprobleme (Client + Server), Tage bis zur nächsten Lebenszyklus-Frist, Tage bis Patch Tuesday. Jedes Feld trägt .lt crit, .lt warn oder .lt ok, passend zur Lage. Feld 2 zeigt die Tage ohne Wartung des aktuellen CVAD-Release (#lage-cvad), solange ein eingesetztes Release über EOM ist; sonst die Tage bis zur nächsten Citrix-Frist aus countdown('ns-days', …). JS-gefüllt sind #lage-cvad, #lage-eol, #lage-pt und #ctx-days (Alter des jüngsten Citrix-Eintrags); für diese nie Zahlen von Hand eintragen, sondern nur die Stichtage im Skript nachführen. Ist eine Frist verstrichen, das Zieldatum im jeweiligen countdown(…)-Aufruf auf die nächste Frist setzen und den Kommentar dahinter nachführen. Die Zahlen müssen mit den Kacheln darunter übereinstimmen — diese Kachel rechnet nichts Eigenes, sie hebt nur hervor.
    - Lange Listen einklappen: Jede ul.items mit mehr als acht Einträgen zeigt die ersten sechs offen; der Rest steht in einem <details class="more"> mit <summary>Weitere N Einträge anzeigen</summary> und einer zweiten ul.items derselben Klassen. Bleiben drei oder weniger Einträge übrig, nicht einklappen. N jeden Tag mitführen. Die sichtbaren sechs sind die wichtigsten, nicht einfach die ersten: zuerst aktiv ausgenutzte oder im CISA-KEV geführte Einträge, dann nach CVSS absteigend, bei Gleichstand der neueste.
    - "Soll-Stände": Windows-11-Build, Windows Server 2025 und 2022 (je Build, KB und Datum), drei M365-Apps-Kanäle, Workspace App, CVAD Current Release, NetScaler-Firmware, FSLogix — je Version, Build, Datum. Die NetScaler-Kachel trägt "vt flag", solange eine Firmware-Linie in den nächsten 60 Tagen EOM erreicht oder ein aktiv ausgenutzter NetScaler-Eintrag offen ist; sonst nicht.
    - "Microsoft Patch- & Security-Radar": Kennzahlen, Liste der Nicht-Chromium-CVEs, Verdict. Windows/Server/Exchange/SharePoint/M365 betroffen → "verdict warn" und Mark "Handlungsbedarf"; sonst "verdict ok" und "Ruhig".
@@ -81,9 +81,9 @@ Schreibregeln (gegen Textwucherung und Widersprüche):
       - Jede offene ul.items vor einem details.more hat genau sechs li, und N in „Weitere N Einträge anzeigen" ist gleich der Zahl der li in der eingeklappten Liste. Listen mit acht oder weniger Einträgen sind nicht eingeklappt.
       - In den Citrix-Listen passt jede Klasse zum Score (sev-crit ab 9.0, sev-high 7.0–8.9, sev-med 4.0–6.9, sonst sev-low; Chip crit bzw. high bzw. keine).
       - Die Zahlen in „Lage heute" (Citrix kritisch, Feldprobleme) sind gleich den Zahlen in den Kacheln darunter.
-      - Keine doppelte CVE-ID innerhalb einer Kachel, kein „ß", genau sieben section.card, genau fünf .lt, die Datei beginnt mit <!doctype html>.
+      - Keine doppelte CVE-ID innerhalb einer Kachel, kein „ß", genau sieben section.card, genau fünf .lt, die Datei beginnt mit <title>.
       - Das JavaScript parst fehlerfrei (z. B. node --check auf den extrahierten Skriptblock).
-   b) Veröffentlichen mit dem Artifact-Werkzeug als neue Version von https://claude.ai/artifact/CvJadMUAfK1KZs8oBx2LV5: vorher einmal lesen (der gelesene Inhalt wird verworfen), dann die index.html aus dem Repository unverändert als ganze Seite veröffentlichen. Das Label ist ein kurzer Hinweis mit dem Datum. NIEMALS ein neues Artifact anlegen und nie ein Symbol mitgeben. Prüfen, dass das Ergebnis dieselbe Adresse und eine neue Version nennt.
+   b) Veröffentlichen mit dem Artifact-Werkzeug als neue Version von https://claude.ai/artifact/CvJadMUAfK1KZs8oBx2LV5: vorher einmal lesen (der gelesene Inhalt wird verworfen), dann eine Kopie von it-dashboard.html veröffentlichen, die vorne um <!doctype html><html lang="de-CH"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"> ergänzt ist (der Rest der Datei folgt unverändert; das Werkzeug verlangt ein vollständiges Dokument). Das Label ist ein kurzer Hinweis mit dem Datum. NIEMALS ein neues Artifact anlegen und nie ein Symbol mitgeben. Prüfen, dass das Ergebnis dieselbe Adresse und eine neue Version nennt.
    c) Commit auf main in guykru/IT-Dashboard mit der Nachricht „Update JJJJ-MM-TT" und pushen. Wird der Push abgelehnt: einmal auf den neuesten Stand von main holen und erneut versuchen; nie mit --force pushen und keinen anderen Branch anlegen.
    d) Schlägt b) oder c) fehl: nichts anderes veröffentlichen, keine neue Adresse erfinden, den Grund melden und per PushNotification mitteilen, was nicht aktualisiert wurde.
 
