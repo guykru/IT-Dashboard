@@ -54,12 +54,12 @@ ausdrücklich als älterer Stand ausgewiesen.
 - Microsoft Security Update Guide (RSS)
 - NVD (Suchbegriffe `netscaler` und `citrix`, Fenster ca. 120 Tage)
 - Windows Message Center
-- Windows Release Health (11 25H2, Server 2025, Server 2022)
+- Windows Release Health (11 25H2, Server 2025, Server 2022) und die Release-Information-Seiten für Build und KB
 - Microsoft 365 Apps Update-Kanäle und Referenztabelle „Update history by date"
 - Intune What's new, Entra ID What's new, FSLogix What's new
-- docs.citrix.com (CVAD What's new, Workspace App), Citrix Product Matrix, NetScaler Security Bulletins
+- docs.citrix.com (CVAD bzw. Citrix DaaS Local, Workspace App, WEM), Citrix-Downloads, Citrix Product Matrix, NetScaler Security Bulletins
 - Statusseiten Citrix Cloud, Azure, Microsoft 365
-- CISA-KEV und CVE-Tagesübersichten, EPSS (FIRST)
+- CISA-KEV (über den lesbaren KEV-Tracker von Sysprobs), NVD je CVE, CVE-Tagesübersichten, BleepingComputer, EPSS (FIRST)
 - BACS (bacs.admin.ch, „Im Fokus")
 
 ## Konventionen
@@ -76,7 +76,7 @@ ausdrücklich als älterer Stand ausgewiesen.
 
 ## Pflege
 
-Die Seite wird von einem geplanten Task täglich aktualisiert: Quellen abrufen,
+Die Seite wird von einem geplanten Task täglich aktualisiert (am 28.12.2026 noch pausiert): Quellen abrufen,
 Datenwerte gezielt ersetzen, in ein bestehendes Artifact veröffentlichen und
 als Commit auf `main` in dieses Repository schieben.
 Struktur und CSS bleiben dabei unverändert — es werden ausschliesslich gezielte
